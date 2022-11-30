@@ -3,6 +3,7 @@
     > Example: `"root/offense"`
 * `"type"` - Integer value of the type of Contract. A value of `"1"` uses Objective Progress and a value of `"2"` uses Contract Progress.
 * `"maximum_cp"` - If `"type"` is set to Contract (`"2"`), this Integer value represents the maximum amount of points that can be earned for this Contract. Omitting this key or using Objective (`"1"`) will disable this feature.
+* `"no_multiply"` - If set to `"1"`, CP will not be multiplied when an Objective is triggered. Because of the combine-event logic, there is a chance that the value passed to ProcessLogicForContractObjective() may be over the threshold. By default, the award is multiplied by the value to reflect the events that were combined together (e.g 3 kills for 1 CP awards 3CP). Omitting this key will use the default logic.
 * `"weapon_name_restriction"` _**NOT IMPLEMENTED**_
 * `"weapon_itemdef_restriction"` - Integer value of the weapon item-definition index that can trigger this Contract. Particularly useful for TF2 Contracts. Omitting this key will disable this restriction.
 * `"weapon_classname_restriction"` - String value of the weapon classname that can trigger this Contract. Omitting this key will disable this restriction.
@@ -31,6 +32,7 @@
     * The name of each element inside this list does not matter. An ID is assigned to each Objective internally based on the order in the schema. This happens when all the Contracts are parsed. For convenience, use an integer value such as `"1"`.
     * `"description"` - String value of the Objective's display name. This is displayed in the Contracker and on the players HUD when the Objective is triggered (if enabled).
     * `"award"` - Integer value of how much CP to award towards the Contract or the Objective when the Objective is triggered.
+    * `"no_multiply"` - If set to `"1"`, CP will not be multiplied when an Objective is triggered. Because of the combine-event logic, there is a chance that the value passed to ProcessLogicForContractObjective() may be over the threshold. By default, the award is multiplied by the value to reflect the events that were combined together (e.g 3 kills for 1 CP awards 3CP). Omitting this key will use the default logic.
     * `"infinite"` If set to `"1"`, this Objective can be triggered continuously. Omitting this key will disable this feature.
     * `"maximum_uses"` If `"infinite"` is set to `"0"` or omitted, this Objective can only be triggered a certain amount of times. Omitting this key when setting `"infinite"` to `"1"` will disable this feature.
     * `"maximum_cp"` If `"type"` is set to Objective (`"1"`), this Integer value represents the maximum amount of points that can be earned for this Objective. Omitting this key or using Contract (`"2"`) will disable this feature.
