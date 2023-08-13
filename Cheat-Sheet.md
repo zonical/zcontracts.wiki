@@ -2,7 +2,7 @@
 | Key      | Accepted Values |
 | ----------- | ----------- |
 | `"map_restriction"` | Partial or complete map name (e.g `pl_upward`) |
-| `"team_restriction"`| Implemented for each game different. Aliases and team numbers should be supported |
+| `"team_restriction"`| Implemented for each game differently. Aliases and team numbers should be supported |
 | `"contract_start_unixtime"`| A UNIX timestamp for the start of a Contract being unlocked |
 | `"contract_end_unixtime"`| A UNIX timestamp for the end of a Contract being unlocked |
 | `"active_weapon_slot"`| Slot of the weapon being held by the player (e.g `primary`) |
